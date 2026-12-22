@@ -1,0 +1,22 @@
+menu "ExploreLora"
+
+config EXPLORELORA_AP_PASSWORD
+    string "Setup access point password (WPA2, min 8 characters)"
+    default "explorelora"
+
+config EXPLORELORA_OTA_KEY
+    string "Key required to upload firmware over Wi-Fi"
+    default "explorelora-ota"
+    help
+        Sent by the uploader in the X-OTA-Key header. Change it before
+        placing the device on a shared network.
+
+config EXPLORELORA_OTA_VERIFY_S
+    int "Seconds a new firmware has to prove it works before rollback"
+    default 120
+    help
+        After an OTA update the new firmware must have a working radio and
+        Wi-Fi (connected, or setup AP when no network is saved) within this
+        time. Otherwise the bootloader returns to the previous firmware.
+
+endmenu
